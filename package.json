@@ -14,7 +14,9 @@
     "@google/genai": "^1.30.0",
     "lucide-react": "^0.555.0",
     "jspdf": "^3.0.4",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "@vitejs/plugin-react": "^5.1.1",
+    "vite": "^7.2.4"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
