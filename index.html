@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CertVerify GenAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes progress-fill { 0% { width: 0%; } 100% { width: 100%; } }
+      @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 5px #6366f1; } 50% { box-shadow: 0 0 20px #6366f1; } }
+      @keyframes scan-vertical { 0% { top: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+      
+      .animate-progress { animation: progress-fill 3.5s ease-out forwards; }
+      .ai-glow { animation: pulse-glow 2s infinite; }
+      .animate-scan { animation: scan-vertical 2s linear infinite; }
+      .animate-float { animation: float 3s ease-in-out infinite; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "jspdf": "https://esm.sh/jspdf@2.5.1",
+    "qrcode": "https://esm.sh/qrcode@1.5.3"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+  </body>
+</html>
