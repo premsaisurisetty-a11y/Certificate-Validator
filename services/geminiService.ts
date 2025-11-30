@@ -1,19 +1,20 @@
 import { GoogleGenAI } from "@google/genai";
 
-const API_KEY = process.env.API_KEY || ''; 
-
-let client: GoogleGenAI | null = null;
-
-if (API_KEY) {
-  client = new GoogleGenAI({ apiKey: API_KEY });
-}
+// Use process.env.API_KEY as mandated by guidelines. 
+// Assumes the variable is pre-configured, valid, and accessible.
+const client = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 // Helper to convert File/Blob to Base64
 export const fileToGenerativePart = async (file: File | Blob) => {
   return new Promise<{ inlineData: { data: string; mimeType: string } }>((resolve, reject) => {
     const reader = new FileReader();
     reader.onloadend = () => {
-      const base64String = (reader.result as string).split(',')[1];
+      const result = reader.result as string;
+      if (!result) {
+        reject(new Error("Failed to read file"));
+        return;
+      }
+      const base64String = result.split(',')[1];
       resolve({
         inlineData: {
           data: base64String,
@@ -27,8 +28,6 @@ export const fileToGenerativePart = async (file: File | Blob) => {
 };
 
 export const generateChatResponse = async (history: { role: string, content: string }[], userMessage: string): Promise<string> => {
-  if (!client) return "API Key missing. Please configure the API Key to use the AI Chat.";
-
   try {
     const response = await client.models.generateContent({
       model: 'gemini-2.5-flash',
@@ -46,7 +45,7 @@ export const generateChatResponse = async (history: { role: string, content: str
     return response.text || "I'm having trouble processing that right now.";
   } catch (error) {
     console.error("Gemini Chat API Error:", error);
-    return "I am currently offline. Please try again later.";
+    return "I am currently offline or having connection issues.";
   }
 };
 
@@ -60,14 +59,6 @@ export const analyzeCertificateWithGemini = async (
   referenceFile: File | Blob | null,
   contextInfo: string
 ): Promise<ForensicResult> => {
-  if (!client) {
-    // Fallback for demo if no API key
-    return {
-      score: 85,
-      summary: "API Key missing. Simulation Mode: The document appears to have consistent formatting, though a real AI check could not be performed."
-    };
-  }
-
   try {
     const parts: any[] = [];
     
