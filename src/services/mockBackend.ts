@@ -4,15 +4,16 @@ import { analyzeCertificateWithGemini } from './geminiService';
 // Initial Data
 const INITIAL_USERS: User[] = [
   { _id: '1', name: 'Master Admin', email: 'admin@cert.com', password: '123', role: 'master_admin' },
-  { _id: '2', name: 'MIT Institute', email: 'mit@edu.com', password: '123', role: 'sub_admin' },
+  { _id: '2', name: 'KL University', email: 'kluniversity@gmail.com', password: '123', role: 'sub_admin' },
   { _id: '3', name: 'Google Inc', email: 'hr@google.com', password: '123', role: 'company' },
-  { _id: '4', name: 'Alice Student', email: 'alice@student.com', password: '123', role: 'student', assignedAdminEmail: 'mit@edu.com', instituteName: 'MIT Institute', isApproved: true }
+  { _id: '4', name: 'Student 2520090137', email: '2520090137@gmail.com', password: '123', role: 'student', assignedAdminEmail: 'kluniversity@gmail.com', instituteName: 'KL University', isApproved: true }
 ];
 
+// Changed keys to '_v4' to FORCE a hard reset of your local data
 const DB_KEYS = {
-  USERS: 'cv_users',
-  TEMPLATES: 'cv_templates',
-  REQUESTS: 'cv_requests'
+  USERS: 'cv_users_v4',
+  TEMPLATES: 'cv_templates_v4',
+  REQUESTS: 'cv_requests_v4'
 };
 
 const getStorage = <T>(key: string, initial: T): T => {
@@ -40,6 +41,7 @@ const getBlobFromUrl = async (url: string): Promise<Blob | null> => {
 
 export const mockBackend = {
   init: () => {
+    // Check if we need to seed initial data
     getStorage(DB_KEYS.USERS, INITIAL_USERS);
     getStorage(DB_KEYS.TEMPLATES, []);
     getStorage(DB_KEYS.REQUESTS, []);

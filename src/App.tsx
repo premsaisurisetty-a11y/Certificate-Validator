@@ -13,7 +13,6 @@ import { VerificationOverlay } from './components/VerificationOverlay';
 import { generateCertificatePDF } from './services/pdfGenerator';
 
 export default function App() {
-  // 1. STATE DEFINITIONS (Must be inside the function)
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [masterCerts, setMasterCerts] = useState<CertificateTemplate[]>([]);
@@ -43,7 +42,7 @@ export default function App() {
   const [analysisStep, setAnalysisStep] = useState('');
   const [newUser, setNewUser] = useState({ name: '', email: '', password: '', role: 'sub_admin' });
 
-  // 2. EFFECT HOOKS
+  // Init Data
   useEffect(() => {
     mockBackend.init();
     refreshData();
@@ -62,7 +61,6 @@ export default function App() {
     setRequests(r);
   };
 
-  // 3. HANDLER FUNCTIONS
   const handleLogin = async () => {
     setLoginError('');
     if (!loginEmail || !loginPassword) {
@@ -196,9 +194,8 @@ export default function App() {
     });
   };
 
-  // 4. CONDITIONAL RENDERING (Must be inside the function)
+  // --- Views ---
 
-  // --- Login View ---
   if (!currentUser) {
     const subAdmins = allUsers.filter(u => u.role === 'sub_admin');
     return (
@@ -240,31 +237,22 @@ export default function App() {
                     <Info size={12}/> Prototype Credentials
                   </h4>
                   <div className="grid grid-cols-1 gap-2 text-xs">
-                    
-                    {/* 1. Master Admin */}
                     <div onClick={() => {setLoginEmail('admin@cert.com'); setLoginPassword('123');}} className="flex justify-between items-center p-2 bg-slate-50 hover:bg-indigo-50 border border-slate-200 rounded-lg cursor-pointer transition group">
                       <span className="font-bold text-slate-700 group-hover:text-indigo-700">Master Admin</span>
                       <span className="font-mono text-slate-500">admin@cert.com</span>
                     </div>
-
-                    {/* 2. Institute (Updated to KL University) */}
                     <div onClick={() => {setLoginEmail('kluniversity@gmail.com'); setLoginPassword('123');}} className="flex justify-between items-center p-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-lg cursor-pointer transition group">
-                      <span className="font-bold text-slate-700 group-hover:text-blue-700">Institute (KL Univ)</span>
+                      <span className="font-bold text-slate-700 group-hover:text-blue-700">Institute (KL University)</span>
                       <span className="font-mono text-slate-500">kluniversity@gmail.com</span>
                     </div>
-
-                    {/* 3. Company (Google) */}
                     <div onClick={() => {setLoginEmail('hr@google.com'); setLoginPassword('123');}} className="flex justify-between items-center p-2 bg-slate-50 hover:bg-orange-50 border border-slate-200 rounded-lg cursor-pointer transition group">
                       <span className="font-bold text-slate-700 group-hover:text-orange-700">Company (Google)</span>
                       <span className="font-mono text-slate-500">hr@google.com</span>
                     </div>
-
-                    {/* 4. Student (Updated to specific ID) */}
                     <div onClick={() => {setLoginEmail('2520090137@gmail.com'); setLoginPassword('123');}} className="flex justify-between items-center p-2 bg-slate-50 hover:bg-green-50 border border-slate-200 rounded-lg cursor-pointer transition group">
-                      <span className="font-bold text-slate-700 group-hover:text-green-700">Student (2520..)</span>
+                      <span className="font-bold text-slate-700 group-hover:text-green-700">Student (2520090137)</span>
                       <span className="font-mono text-slate-500">2520090137@gmail.com</span>
                     </div>
-
                   </div>
                   <p className="text-center text-[10px] text-slate-400 mt-3">Click any row to auto-fill. Password for all: <strong className="font-mono text-slate-600">123</strong></p>
               </div>
@@ -456,7 +444,7 @@ export default function App() {
                                      <input className="p-2 text-xs border rounded" placeholder="Preview Name" value={genCertName} onChange={e=>setGenCertName(e.target.value)}/>
                                      <button onClick={handleGenAiTemplate} className="bg-indigo-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-indigo-700 transition flex items-center justify-center gap-2">
                                         <Sparkles size={14}/> Generate & Save
-                                     </button>
+                                    </button>
                                 </div>
                             </div>
                         </div>
