@@ -4,9 +4,9 @@ import { analyzeCertificateWithGemini } from './geminiService';
 // Initial Data
 const INITIAL_USERS: User[] = [
   { _id: '1', name: 'Master Admin', email: 'admin@cert.com', password: '123', role: 'master_admin' },
-  { _id: '2', name: 'MIT Institute', email: 'mit@edu.com', password: '123', role: 'sub_admin' },
+  { _id: '2', name: 'KL Institute', email: 'kluniversity@gmail.com', password: '123', role: 'sub_admin' },
   { _id: '3', name: 'Google Inc', email: 'hr@google.com', password: '123', role: 'company' },
-  { _id: '4', name: 'Alice Student', email: 'alice@student.com', password: '123', role: 'student', assignedAdminEmail: 'mit@edu.com', instituteName: 'MIT Institute', isApproved: true }
+  { _id: '4', name: 'sri charan', email: '2520090137@gmail.com', password: '123', role: 'student', assignedAdminEmail: 'mit@edu.com', instituteName: 'MIT Institute', isApproved: true }
 ];
 
 const DB_KEYS = {
