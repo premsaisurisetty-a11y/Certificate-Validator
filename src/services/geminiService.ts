@@ -2,7 +2,8 @@ import { GoogleGenAI } from "@google/genai";
 
 // Use process.env.API_KEY as mandated by guidelines. 
 // Assumes the variable is pre-configured, valid, and accessible.
-const client = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const apiKey = process.env.API_KEY || "";
+const client = new GoogleGenAI({ apiKey });
 
 // Helper to convert File/Blob to Base64
 export const fileToGenerativePart = async (file: File | Blob) => {
